@@ -1,0 +1,32 @@
+# ===== 가상환경 =====
+.venv/
+venv/
+env/
+
+# ===== 비밀 정보 (웹훅 주소 등) =====
+.env
+
+# ===== 파이썬 캐시 =====
+__pycache__/
+*.py[cod]
+
+# ===== 도구 캐시 =====
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ===== 로그 =====
+*.log
+
+# ===== 에디터 / OS =====
+# VS Code 설정을 공유하고 싶으면 아래 줄을 지우세요
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ===== 참고 =====
+# data/sent_ids.json(보낸 공지 기록)은 일부러 제외하지 않았습니다.
+# GitHub Actions로 실행할 때 이 파일을 커밋해야 기록이 유지되기 때문입니다.
+# 내 PC에서만 실행한다면 아래 줄의 # 을 지워서 제외해도 됩니다.
+# data/sent_ids.json
