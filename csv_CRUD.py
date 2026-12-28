@@ -27,7 +27,7 @@ def csv_print():
         for row in csv_reader:
             money_value = {
             '날짜': row['날짜'],
-            '수입': row['수입'],  # 숫자로 변환
+            '수입': row['수입'],
             '지출': row['지출'],
             '잔액': row['잔액']
         }
