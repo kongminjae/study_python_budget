@@ -1,13 +1,17 @@
 import csv as c
 import save_time as st
+import balance as blc
 
 def csv_create(date, money_pl, money_minus):
-    result = int(money_pl) - int(money_minus)
-    money_list = [{'날짜': date, '수입': money_pl, '지출': money_minus, '잔액': result}]
-
-    print(money_list)
+    
     
     with open('money_data.csv', 'a', newline='', encoding='utf-8') as file:
+        if file.tell() == 0:
+            result = int(money_pl) - int(money_minus)
+        else:
+            result = blc.csv_balance() + int(money_pl) - int(money_minus)
+            
+        money_list = [{'날짜': date, '수입': money_pl, '지출': money_minus, '잔액': result}]
         fieldnames = ['날짜', '수입', '지출', '잔액']
 
         csv_writer = c.DictWriter(file, fieldnames=fieldnames)

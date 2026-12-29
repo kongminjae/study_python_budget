@@ -77,3 +77,108 @@ def csv_create(date, money_pl, money_minus):
 ```
 -2번 코드에서 헤더가 계속 들어가는 문제가 존재했었음(리스트에 헤더:헤더 형태로 표시됨).
 -조건문으로 파일이 비었을 떄만 헤더를 추가하게 함 `if file.tell() == 0` >> 마우스 커서의 위치가 0번일 때.
+
+
+4. 
+```Python
+tree01 = ttk.Treeview(frm, columns=columns, height=15, show='headings')
+    for col in columns:
+        tree01.heading(col, text=col)
+        tree01.column(col, width=180, anchor='center' if col == '날짜' else 'e')
+        tree01.grid(column=0, row=7, columnspan=3)
+```
+
+```Python
+def call_csv_print():
+        cp = csCR.csv_print()
+        tree01.delete(*tree01.get_children())
+        for row in cp:
+            tree01.insert('', tk.END, values=(
+            row['날짜'],
+            f"{int(row['수입']):,}",
+            f"{int(row['지출']):,}",
+            f"{int(row['잔액']):,}",
+        ))
+```
+
+- Text를 Treeview로 바꾸고 코드 수정, delete 방식과 insert 방식이 달라 헤멨음
+
+
+5. 
+```Python
+def csv_create(date, money_pl, money_minus):
+    result = int(money_pl) - int(money_minus)
+    money_list = [{'날짜': date, '수입': money_pl, '지출': money_minus, '잔액': result}]
+
+    print(money_list)
+    
+    with open('money_data.csv', 'a', newline='', encoding='utf-8') as file:
+        fieldnames = ['날짜', '수입', '지출', '잔액']
+
+        csv_writer = c.DictWriter(file, fieldnames=fieldnames)
+
+        
+        if file.tell() == 0:
+            csv_writer.writeheader()
+           
+        
+        csv_writer.writerows(money_list)
+```
+
+- 기존 코드로 추가시 별도의 잔액 합산이 없어 추가된 행의 잔액만 표시함
+
+
+```Python
+def csv_create(date, money_pl, money_minus):
+    
+    
+    with open('money_data.csv', 'a', newline='', encoding='utf-8') as file:
+        if file.tell() == 0:
+            result = int(money_pl) - int(money_minus)
+        else:
+            result = blc.csv_balance() + int(money_pl) - int(money_minus)
+            
+        money_list = [{'날짜': date, '수입': money_pl, '지출': money_minus, '잔액': result}]
+        fieldnames = ['날짜', '수입', '지출', '잔액']
+
+        csv_writer = c.DictWriter(file, fieldnames=fieldnames)
+
+        
+        if file.tell() == 0:
+            csv_writer.writeheader()
+           
+        
+        csv_writer.writerows(money_list)
+```
+
+```Python
+def csv_balance():
+    with open('money_data.csv', 'r', encoding='utf-8') as file:
+        csv_reader = c.DictReader(file)
+
+        for row in csv_reader:
+            money_value = {
+            '날짜': row['날짜'],
+            '수입': row['수입'],
+            '지출': row['지출'],
+            '잔액': row['잔액']
+        }
+            
+            sum_balance = int(money_value['잔액'])
+
+    
+    return sum_balance
+```
+
+- balance.py 모듈 추가, 마지막 잔액을 가져와 수입/지출과 계산하여 잔액을 계산함
+
+```csv
+날짜,수입,지출,잔액
+[26-12-29 | 12:45:01 | 378853],11,1,10
+[26-12-29 | 12:45:06 | 931763],2,1,11
+[26-12-29 | 12:52:38 | 140480],3,1,13
+[26-12-29 | 12:52:54 | 720524],3,0,16
+[26-12-29 | 12:55:07 | 200918],0,1,15
+[26-12-29 | 12:55:15 | 066669],22,2,35
+
+```

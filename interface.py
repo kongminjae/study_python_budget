@@ -16,6 +16,8 @@ def make_interface():
         label03.config(text=pt)
     def csv_append():
         csCR.csv_create(date = st.savetime(), money_pl = "0" if (not entry01.get()) else entry01.get(), money_minus = "0" if (not entry02.get()) else entry02.get())
+        entry01.delete(0, tk.END)
+        entry02.delete(0, tk.END)
     def call_csv_print():
         cp = csCR.csv_print()
         tree01.delete(*tree01.get_children())
@@ -65,8 +67,6 @@ def make_interface():
 
     label07 = ttk.Label(frm, text="잔액")
     label07.grid(column=0, row=6)
-    entry03 = ttk.Entry(frm, width=24)
-    entry03.grid(column=1, row=6)
     button05 = ttk.Button(frm, text="잔액 출력", command=call_csv_print)
     button05.grid(column=2, row=6)
 
