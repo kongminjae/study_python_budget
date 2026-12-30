@@ -1,4 +1,4 @@
-# 막혔던 부분
+# 막혔던 부분 || 어려웠던 부분
 1. 
 ```Python
 def csv_create(date, money_pl, money_minus):
@@ -182,3 +182,50 @@ def csv_balance():
 [26-12-29 | 12:55:15 | 066669],22,2,35
 
 ```
+
+6. 
+```Python
+def csv_save(full_list):             
+    new_list = []
+    current_balance = 0
+    for i in full_list:
+        temp_dict = {}
+        for k, v in i.items():
+            temp_dict[k] = v
+        plus = int(temp_dict.get("수입") or 0)
+        minus = int(temp_dict.get("지출") or 0)
+        current_balance += plus - minus
+
+        temp_dict["잔액"] = current_balance
+        new_list.append(temp_dict)
+
+    # "w" 모드로 열어서 기존 CSV에 덮어쓰기
+    with open('money_data.csv', mode="w", encoding="utf-8-sig", newline="") as f:
+        fieldnames = ['날짜', '수입', '지출', '잔액']
+        writer = c.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()      # 첫 줄에 헤더(컬럼명) 쓰기
+        writer.writerows(new_list) # 딕셔너리 리스트 전체 한 번에 쓰기
+```
+
+- utf-8-sig썼다가 KeyError나서 헤멤(전부 다 utf-8-sig로 변경)
+
+```Python
+def tree_del():
+        temp_del = []
+        response = tk.messagebox.askyesno("삭제하시겠습니까?", "선택된 내역을 삭제하시겠습니까? (삭제 시 예(Y) 선택)")
+        if response:
+            selected = tree01.selection()
+            print(selected)
+            for i in selected:
+                print(tree01.index(i))
+                temp_del.append(tree01.index(i))
+            full_list = csCR.csv_print()
+            for i in range(len(temp_del) -1, -1, -1):
+                del full_list[temp_del[i]]
+                csCR.csv_save(full_list)
+            tk.messagebox.showinfo("삭제", "삭제되었습니다.")
+        else:
+            tk.messagebox.showinfo("취소", "취소되었습니다.")
+```
+
+- 삭제기능 추가, 뒤쪽 인덱스에서부터 삭제하지 않아 삭제가 제대로 안 됐었으나 해결

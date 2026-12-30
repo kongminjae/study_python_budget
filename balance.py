@@ -1,7 +1,7 @@
 import csv as c
 
 def csv_balance():
-    with open('money_data.csv', 'r', encoding='utf-8') as file:
+    with open('money_data.csv', 'r', encoding='utf-8-sig') as file:
         csv_reader = c.DictReader(file)
 
         for row in csv_reader:

@@ -29,6 +29,23 @@ def make_interface():
             f"{int(row['잔액']):,}",
         ))
 
+    def tree_del():
+        temp_del = []
+        response = tk.messagebox.askyesno("삭제하시겠습니까?", "선택된 내역을 삭제하시겠습니까? (삭제 시 예(Y) 선택)")
+        if response:
+            selected = tree01.selection()
+            print(selected)
+            for i in selected:
+                print(tree01.index(i))
+                temp_del.append(tree01.index(i))
+            full_list = csCR.csv_print()
+            for i in range(len(temp_del) -1, -1, -1):
+                del full_list[temp_del[i]]
+                csCR.csv_save(full_list)
+            tk.messagebox.showinfo("삭제", "삭제되었습니다.")
+        else:
+            tk.messagebox.showinfo("취소", "취소되었습니다.")
+
     columns = ('날짜', '수입', '지출', '잔액')
 
     frm.grid()
@@ -70,12 +87,17 @@ def make_interface():
     button05 = ttk.Button(frm, text="잔액 출력", command=call_csv_print)
     button05.grid(column=2, row=6)
 
+    button06 = ttk.Button(frm, text="내역 삭제", command=tree_del)
+    button06.grid(column=2, row=7)
+
     tree01 = ttk.Treeview(frm, columns=columns, height=15, show='headings')
     for col in columns:
         tree01.heading(col, text=col)
         tree01.column(col, width=180, anchor='center' if col == '날짜' else 'e')
-        tree01.grid(column=0, row=7, columnspan=3)
+        tree01.grid(column=0, row=8, columnspan=3)
 
+
+    
     window.mainloop()
 
 if __name__ == "__main__":
